@@ -64,7 +64,7 @@ function TiltProjectCard({ project, idx, onSelect }) {
         role="button"
         tabIndex={0}
         data-cursor="VIEW"
-        className="group relative rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] backdrop-blur-md hover:border-[var(--accent)] transition-colors duration-400 flex flex-col will-change-transform"
+        className="group relative rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] backdrop-blur-md hover:border-[var(--accent)] transition-colors duration-400 flex flex-col will-change-transform touch-pan-y"
       >
         {/* Cursor-tracking iridescent glass sheen */}
         <motion.div

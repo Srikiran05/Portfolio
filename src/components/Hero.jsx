@@ -49,22 +49,22 @@ export default function Hero({ ready, scrollTo }) {
       className="relative z-10 min-h-[100svh] flex flex-col justify-between pt-28 pb-10 px-5 sm:px-8 max-w-7xl mx-auto"
     >
       {/* Top eyebrow */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pt-6 sm:pt-12">
-        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] backdrop-blur-md font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
-          <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
-          {PROFILE.availability}
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-4 sm:pt-12">
+        <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] backdrop-blur-md font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[var(--ink-muted)] leading-snug">
+          <span className="w-2 h-2 rounded-full bg-[var(--accent)] shrink-0" />
+          <span>{PROFILE.availability}</span>
         </span>
 
-        <span className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[var(--ink-subtle)]">
+        <span className="font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[var(--ink-subtle)]">
           Portfolio / 2026
         </span>
       </div>
 
       {/* Center kinetic display headline */}
-      <div className="my-auto py-12">
+      <div className="my-auto py-8 sm:py-12">
         <h1
           ref={headingRef}
-          className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.9] text-[clamp(3rem,10.5vw,9.2rem)] text-[var(--ink)] select-none"
+          className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.92] text-[clamp(2.2rem,10vw,9.2rem)] text-[var(--ink)] select-none"
         >
           <span className="block overflow-hidden">
             <span className="hero-line-inner inline-block opacity-0">
@@ -91,8 +91,8 @@ export default function Hero({ ready, scrollTo }) {
             </p>
           </div>
 
-          <div className="hero-fade opacity-0 lg:col-span-6 flex flex-wrap items-center lg:justify-end gap-3.5">
-            <Magnetic strength={0.25}>
+          <div className="hero-fade opacity-0 lg:col-span-6 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center lg:justify-end gap-3 sm:gap-3.5">
+            <Magnetic strength={0.25} className="w-full sm:w-auto">
               <a
                 href="#work"
                 onClick={(e) => {
@@ -100,14 +100,14 @@ export default function Hero({ ready, scrollTo }) {
                   scrollTo('#work')
                 }}
                 data-cursor="WORK"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[var(--accent)] text-[var(--accent-ink)] font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] hover:opacity-90 transition-opacity"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[var(--accent)] text-[var(--accent-ink)] font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] hover:opacity-90 transition-opacity"
               >
                 Explore Work
                 <ArrowDownRight size={15} />
               </a>
             </Magnetic>
 
-            <Magnetic strength={0.25}>
+            <Magnetic strength={0.25} className="w-full sm:w-auto">
               <a
                 href="#contact"
                 onClick={(e) => {
@@ -115,7 +115,7 @@ export default function Hero({ ready, scrollTo }) {
                   scrollTo('#contact')
                 }}
                 data-cursor="HIRE"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] backdrop-blur-md text-[var(--ink)] font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[var(--surface-hover)] transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] backdrop-blur-md text-[var(--ink)] font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[var(--surface-hover)] transition-colors"
               >
                 Get In Touch
                 <ArrowUpRight size={15} />

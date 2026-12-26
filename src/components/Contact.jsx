@@ -149,7 +149,7 @@ export default function Contact() {
                 name="from_name"
                 required
                 placeholder="Your Name"
-                className="w-full px-4 py-3.5 rounded-xl bg-[var(--bg)]/70 border border-[var(--border)] focus:border-[var(--accent)] focus:outline-none text-sm text-[var(--ink)] placeholder:text-[var(--ink-subtle)] transition-colors"
+                className="w-full px-4 py-3.5 rounded-xl bg-[var(--bg)]/70 border border-[var(--border)] focus:border-[var(--accent)] focus:outline-none text-base sm:text-sm text-[var(--ink)] placeholder:text-[var(--ink-subtle)] transition-colors"
               />
             </div>
 
@@ -162,7 +162,7 @@ export default function Contact() {
                 name="from_email"
                 required
                 placeholder="Your Email"
-                className="w-full px-4 py-3.5 rounded-xl bg-[var(--bg)]/70 border border-[var(--border)] focus:border-[var(--accent)] focus:outline-none text-sm text-[var(--ink)] placeholder:text-[var(--ink-subtle)] transition-colors"
+                className="w-full px-4 py-3.5 rounded-xl bg-[var(--bg)]/70 border border-[var(--border)] focus:border-[var(--accent)] focus:outline-none text-base sm:text-sm text-[var(--ink)] placeholder:text-[var(--ink-subtle)] transition-colors"
               />
             </div>
           </div>
@@ -176,7 +176,7 @@ export default function Contact() {
               name="subject"
               required
               placeholder="Project inquiry / Collaboration"
-              className="w-full px-4 py-3.5 rounded-xl bg-[var(--bg)]/70 border border-[var(--border)] focus:border-[var(--accent)] focus:outline-none text-sm text-[var(--ink)] placeholder:text-[var(--ink-subtle)] transition-colors"
+              className="w-full px-4 py-3.5 rounded-xl bg-[var(--bg)]/70 border border-[var(--border)] focus:border-[var(--accent)] focus:outline-none text-base sm:text-sm text-[var(--ink)] placeholder:text-[var(--ink-subtle)] transition-colors"
             />
           </div>
 
@@ -189,7 +189,7 @@ export default function Contact() {
               required
               rows={5}
               placeholder="Tell me about what you are building..."
-              className="w-full px-4 py-3.5 rounded-xl bg-[var(--bg)]/70 border border-[var(--border)] focus:border-[var(--accent)] focus:outline-none text-sm text-[var(--ink)] placeholder:text-[var(--ink-subtle)] resize-y transition-colors"
+              className="w-full px-4 py-3.5 rounded-xl bg-[var(--bg)]/70 border border-[var(--border)] focus:border-[var(--accent)] focus:outline-none text-base sm:text-sm text-[var(--ink)] placeholder:text-[var(--ink-subtle)] resize-y transition-colors"
             />
           </div>
 
@@ -216,7 +216,7 @@ export default function Contact() {
             exit={{ opacity: 0, y: 16 }}
             transition={{ duration: 0.28 }}
             role="status"
-            className={`fixed bottom-6 right-6 z-[95] flex items-center gap-2.5 px-5 py-3.5 rounded-full border font-mono-tech text-xs backdrop-blur-xl shadow-2xl ${toast.type === 'success'
+            className={`fixed bottom-4 left-4 right-4 sm:bottom-6 sm:left-auto sm:right-6 sm:max-w-sm z-[95] flex items-center gap-2.5 px-5 py-3.5 rounded-2xl sm:rounded-full border font-mono-tech text-xs backdrop-blur-xl shadow-2xl ${toast.type === 'success'
                 ? 'bg-[#0c0c10]/95 border-[#CCFF00]/60 text-[#CCFF00]'
                 : 'bg-[#0c0c10]/95 border-red-500/60 text-red-400'
               }`}

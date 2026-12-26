@@ -9,7 +9,7 @@ export default function Magnetic({ children, strength = 0.28, className = '' }) 
   const sy = useSpring(y, { stiffness: 260, damping: 20, mass: 0.4 })
 
   const handleMove = (e) => {
-    if (!ref.current) return
+    if (e.pointerType === 'touch' || !ref.current) return
     const rect = ref.current.getBoundingClientRect()
     const relX = e.clientX - (rect.left + rect.width / 2)
     const relY = e.clientY - (rect.top + rect.height / 2)

@@ -43,6 +43,15 @@ export default function Navbar({ scrollTo, isLight, onToggleTheme }) {
     return () => clearInterval(id)
   }, [])
 
+  useEffect(() => {
+    if (!menuOpen) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prevOverflow
+    }
+  }, [menuOpen])
+
   const handleNav = (href) => {
     setMenuOpen(false)
     scrollTo(href)
@@ -137,13 +146,14 @@ export default function Navbar({ scrollTo, isLight, onToggleTheme }) {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
+            data-lenis-prevent
             initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 md:hidden bg-[var(--bg)]/95 backdrop-blur-md flex flex-col justify-between px-6 pt-28 pb-10"
+            className="fixed inset-0 z-40 md:hidden bg-[var(--bg)]/95 backdrop-blur-md flex flex-col justify-between px-6 pt-24 pb-8 overflow-y-auto h-[100dvh]"
           >
-            <nav className="flex flex-col gap-5" aria-label="Mobile navigation">
+            <nav className="flex flex-col gap-3 sm:gap-5" aria-label="Mobile navigation">
               {NAV_LINKS.map((link, idx) => (
                 <motion.a
                   key={link.href}
@@ -155,7 +165,7 @@ export default function Navbar({ scrollTo, isLight, onToggleTheme }) {
                     e.preventDefault()
                     handleNav(link.href)
                   }}
-                  className="font-display text-4xl font-bold tracking-tight text-[var(--ink)] border-b border-[var(--border)] pb-4 flex items-center justify-between"
+                  className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--ink)] border-b border-[var(--border)] pb-3.5 flex items-center justify-between"
                 >
                   <span>{link.label}</span>
                   <span className="font-mono-tech text-xs text-[var(--accent)]">0{idx + 1}</span>

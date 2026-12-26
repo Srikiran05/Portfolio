@@ -33,7 +33,7 @@ export default function ProjectDrawer({ project, onClose }) {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 w-full max-w-2xl h-full overflow-y-auto bg-[var(--bg)] border-l border-[var(--border-strong)] flex flex-col"
+            className="relative z-10 w-full max-w-2xl h-[100dvh] overflow-y-auto overscroll-contain bg-[var(--bg)] border-l border-[var(--border-strong)] flex flex-col"
           >
             {/* Header bar */}
             <div className="sticky top-0 z-20 flex items-center justify-between px-6 sm:px-8 py-5 bg-[var(--bg)]/90 backdrop-blur-xl border-b border-[var(--border)]">
