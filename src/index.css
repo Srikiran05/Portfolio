@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #050507;
+  --bg-elevated: #0c0c10;
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-hover: rgba(255, 255, 255, 0.065);
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --ink: #f5f5f0;
+  --ink-muted: #9a9aa4;
+  --ink-subtle: #64646f;
+  --accent: #ccff00;
+  --accent-ink: #050507;
+  --accent-soft: rgba(204, 255, 0, 0.12);
+  --accent-glow: rgba(204, 255, 0, 0.28);
+  --font-display: 'Syne', 'Space Grotesk', sans-serif;
+  --font-heading: 'Space Grotesk', 'Inter', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html.light {
+  --bg: #f3f3ee;
+  --bg-elevated: #eaeae2;
+  --surface: rgba(5, 5, 7, 0.035);
+  --surface-hover: rgba(5, 5, 7, 0.065);
+  --border: rgba(5, 5, 7, 0.12);
+  --border-strong: rgba(5, 5, 7, 0.28);
+  --ink: #0b0b0e;
+  --ink-muted: #4b4b55;
+  --ink-subtle: #787885;
+  --accent: #0b0b0e;
+  --accent-ink: #ccff00;
+  --accent-soft: rgba(204, 255, 0, 0.35);
+  --accent-glow: rgba(11, 11, 14, 0.18);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  transition: background-color 0.25s ease, color 0.25s ease;
+  overflow-x: clip;
+}
+
+/* Custom cursor active on fine pointers only */
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role="button"] {
+    cursor: none;
+  }
+}
+
+/* Lenis recommended rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Typography helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+.font-heading {
+  font-family: var(--font-heading);
+}
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Lightweight static film grain (avoids full-screen animated SVG filter lag) */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.028;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.55) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+}
+
+html.light .grain-overlay {
+  opacity: 0.022;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.45) 0.5px, transparent 0.5px);
+}
+
+/* Kinetic marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Accent selection */
+::selection {
+  background-color: #ccff00;
+  color: #050507;
+}
+
+/* Thin custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  .grain-overlay,
+  .marquee-track {
+    animation: none;
+  }
+}
